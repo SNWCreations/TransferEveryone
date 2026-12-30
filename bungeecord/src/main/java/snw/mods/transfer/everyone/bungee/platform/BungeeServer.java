@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 public class BungeeServer implements IServer {
-    private final Server handle;
+    final Server handle;
     private final Supplier<BungeeServerInfo> infoSupplier;
 
     public BungeeServer(Server handle) {

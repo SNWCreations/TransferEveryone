@@ -20,8 +20,7 @@ public class BungeeProxiedPlayer implements IProxiedPlayer {
 
     @Override
     public BungeeServer getConnectedServer() {
-        Server server = handle.getServer();
-        return new BungeeServer(server);
+        return serverSupplier.refreshAndGetIf(existing -> !existing.handle.equals(handle.getServer()));
     }
 
     @Override
