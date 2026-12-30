@@ -15,7 +15,7 @@ public class BungeeProxiedPlayer implements IProxiedPlayer {
 
     public BungeeProxiedPlayer(ProxiedPlayer handle) {
         this.handle = handle;
-        this.serverSupplier = MemoizedSupplier.of(() -> new BungeeServer(handle.getServer()));
+        this.serverSupplier = MemoizedSupplier.of(() -> new BungeeServer(this.handle.getServer()));
     }
 
     @Override
