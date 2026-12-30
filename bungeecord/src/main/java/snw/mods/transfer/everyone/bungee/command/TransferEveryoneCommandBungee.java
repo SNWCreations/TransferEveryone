@@ -14,6 +14,9 @@ public class TransferEveryoneCommandBungee extends Command implements TabExecuto
 
     @Override
     public void execute(CommandSender sender, String[] args) {
+        if (args.length == 0) {
+            return;
+        }
         String serverName = args[0];
         TransferEveryoneCommand.execute(new BungeeCommandSender(sender), serverName);
     }
