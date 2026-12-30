@@ -1,7 +1,6 @@
 package snw.mods.transfer.everyone.bungee.platform;
 
 import net.md_5.bungee.api.connection.ProxiedPlayer;
-import net.md_5.bungee.api.connection.Server;
 import snw.mods.transfer.everyone.abc.IProxiedPlayer;
 import snw.mods.transfer.everyone.abc.IServerInfo;
 import snw.mods.transfer.everyone.util.MemoizedSupplier;
