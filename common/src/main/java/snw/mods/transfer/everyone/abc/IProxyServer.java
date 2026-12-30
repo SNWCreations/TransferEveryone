@@ -5,5 +5,7 @@ import java.util.Collection;
 public interface IProxyServer {
     IServerInfo getServerInfo(String name);
 
+    Collection<? extends IServerInfo> getRegisteredServers();
+
     Collection<? extends IProxiedPlayer> getPlayers();
 }

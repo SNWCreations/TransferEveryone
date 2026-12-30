@@ -6,6 +6,9 @@ import snw.mods.transfer.everyone.abc.IProxiedPlayer;
 import snw.mods.transfer.everyone.abc.IProxyServer;
 import snw.mods.transfer.everyone.abc.IServerInfo;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class TransferEveryoneCommand {
     public static void execute(ICommandSender sender, String destServerName) {
         IProxyServer proxy = TransferEveryone.INSTANCE.getServer();
@@ -20,5 +23,14 @@ public class TransferEveryoneCommand {
         } else {
             // todo failure message
         }
+    }
+
+    public static List<String> tabComplete(ICommandSender sender, String argOrEmpty) {
+        IProxyServer proxy = TransferEveryone.INSTANCE.getServer();
+        String trimmed = argOrEmpty.trim();
+        if (trimmed.isEmpty()) {
+            return proxy.getRegisteredServers().stream().map(IServerInfo::getName).collect(Collectors.toList());
+        }
+        return proxy.getRegisteredServers().stream().map(IServerInfo::getName).filter(it -> it.startsWith(trimmed)).collect(Collectors.toList());
     }
 }
