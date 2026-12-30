@@ -1,0 +1,5 @@
+name: TransferEveryone
+version: '1.0'
+main: snw.mods.transfer.everyone.bungee.TransferEveryoneBungee
+author: SNWCreations
+description: One command, move everyone to another downstream server.
