@@ -1,0 +1,51 @@
+package snw.mods.transfer.everyone.bungee.platform;
+
+import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.md_5.bungee.api.connection.Server;
+import snw.mods.transfer.everyone.abc.IProxiedPlayer;
+import snw.mods.transfer.everyone.abc.IServerInfo;
+import snw.mods.transfer.everyone.util.MemoizedSupplier;
+
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+
+public class BungeeProxiedPlayer implements IProxiedPlayer {
+    private final ProxiedPlayer handle;
+    private final MemoizedSupplier<BungeeServer> serverSupplier;
+
+    public BungeeProxiedPlayer(ProxiedPlayer handle) {
+        this.handle = handle;
+        this.serverSupplier = MemoizedSupplier.of(() -> new BungeeServer(handle.getServer()));
+    }
+
+    @Override
+    public BungeeServer getConnectedServer() {
+        Server server = handle.getServer();
+        return new BungeeServer(server);
+    }
+
+    @Override
+    public CompletableFuture<Boolean> connect(IServerInfo serverInfo) {
+        CompletableFuture<Boolean> future = new CompletableFuture<>();
+        handle.connect(((BungeeServerInfo) serverInfo).handle, (result, error) -> {
+            if (error != null) {
+                future.completeExceptionally(error);
+            } else {
+                future.complete(result);
+            }
+        });
+        return future;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof BungeeProxiedPlayer)) return false;
+        BungeeProxiedPlayer that = (BungeeProxiedPlayer) o;
+        return Objects.equals(handle, that.handle);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(handle);
+    }
+}

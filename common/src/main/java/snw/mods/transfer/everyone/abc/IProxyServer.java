@@ -1,0 +1,9 @@
+package snw.mods.transfer.everyone.abc;
+
+import java.util.Collection;
+
+public interface IProxyServer {
+    IServerInfo getServerInfo(String name);
+
+    Collection<? extends IProxiedPlayer> getPlayers();
+}

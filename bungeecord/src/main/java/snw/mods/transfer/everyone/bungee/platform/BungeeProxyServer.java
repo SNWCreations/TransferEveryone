@@ -1,0 +1,25 @@
+package snw.mods.transfer.everyone.bungee.platform;
+
+import com.google.common.collect.Collections2;
+import net.md_5.bungee.api.ProxyServer;
+import net.md_5.bungee.api.config.ServerInfo;
+import snw.mods.transfer.everyone.abc.IProxiedPlayer;
+import snw.mods.transfer.everyone.abc.IProxyServer;
+
+import java.util.Collection;
+
+public enum BungeeProxyServer implements IProxyServer {
+    INSTANCE;
+
+    @Override
+    public BungeeServerInfo getServerInfo(String name) {
+        ProxyServer serverHandle = ProxyServer.getInstance();
+        ServerInfo handle = serverHandle.getServerInfo(name);
+        return handle == null ? null : new BungeeServerInfo(handle);
+    }
+
+    @Override
+    public Collection<? extends IProxiedPlayer> getPlayers() {
+        return Collections2.transform(ProxyServer.getInstance().getPlayers(), BungeeProxiedPlayer::new);
+    }
+}
