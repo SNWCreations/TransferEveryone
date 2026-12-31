@@ -70,6 +70,7 @@ subprojects {
             val shadowJar = tasks.named<Jar>("shadowJar") {
                 archiveBaseName.set("${rootProject.name}-$platformName")
                 archiveClassifier.set("")
+                from(rootProject.layout.projectDirectory.file("LICENSE"))
             }
 
             tasks.named("assemble") {
