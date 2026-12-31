@@ -2,6 +2,8 @@
 
 One command, move everyone to another downstream server.
 
+Usage: `/transfereveryone <server name in your proxy config>`, that is all.
+
 ## License
 
 Copyright (C) 2026 SNWCreations, Licensed under Apache 2.0 License.
