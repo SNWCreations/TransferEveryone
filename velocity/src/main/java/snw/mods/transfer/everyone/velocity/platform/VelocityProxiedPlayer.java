@@ -10,10 +10,11 @@ import snw.mods.transfer.everyone.abc.IServerInfo;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
-public class VelocityProxiedPlayer implements IProxiedPlayer {
+public class VelocityProxiedPlayer extends VelocityCommandSender implements IProxiedPlayer {
     private final Player handle;
 
     public VelocityProxiedPlayer(Player handle) {
+        super(handle);
         this.handle = handle;
     }
 

@@ -22,7 +22,7 @@ public class TransferEveryoneCommand {
             }
             return true;
         } else {
-            // todo failure message
+            sender.sendLocalizedMessage("command.serverNotFound", destServerName);
             return false;
         }
     }

@@ -8,11 +8,12 @@ import snw.mods.transfer.everyone.util.MemoizedSupplier;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
-public class BungeeProxiedPlayer implements IProxiedPlayer {
+public class BungeeProxiedPlayer extends BungeeCommandSender implements IProxiedPlayer {
     private final ProxiedPlayer handle;
     private final MemoizedSupplier<BungeeServer> serverSupplier;
 
     public BungeeProxiedPlayer(ProxiedPlayer handle) {
+        super(handle);
         this.handle = handle;
         this.serverSupplier = MemoizedSupplier.of(() -> new BungeeServer(this.handle.getServer()));
     }
