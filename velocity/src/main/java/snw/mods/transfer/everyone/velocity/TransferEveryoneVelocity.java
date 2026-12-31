@@ -28,7 +28,7 @@ public class TransferEveryoneVelocity {
 
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
-        TransferEveryone.INSTANCE.onEnable(new VelocityProxyServer(server));
+        TransferEveryone.INSTANCE.onEnable(new VelocityProxyServer(server, logger));
         CommandManager commands = server.getCommandManager();
         BrigadierCommand command = TransferEveryoneCommandVelocity.create();
         CommandMeta meta = commands.metaBuilder(command).plugin(this).build();

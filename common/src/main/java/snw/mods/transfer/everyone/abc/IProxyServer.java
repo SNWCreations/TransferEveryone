@@ -8,4 +8,8 @@ public interface IProxyServer {
     Collection<? extends IServerInfo> getRegisteredServers();
 
     Collection<? extends IProxiedPlayer> getPlayers();
+
+    ILogger getLogger();
+
+    String getImplementationName();
 }

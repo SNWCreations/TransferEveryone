@@ -19,6 +19,7 @@ public enum TransferEveryone {
         }
         this.server = server;
         this.running = true;
+        server.getLogger().info("Plugin is running on " + this.server.getImplementationName() + " platform");
     }
 
     public void onDisable() {
