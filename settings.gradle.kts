@@ -1,3 +1,3 @@
 rootProject.name = "TransferEveryone"
 
-include("common", "bungeecord")
+include("common", "bungeecord", "velocity")
