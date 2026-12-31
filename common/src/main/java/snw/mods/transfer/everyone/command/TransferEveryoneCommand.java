@@ -1,10 +1,7 @@
 package snw.mods.transfer.everyone.command;
 
 import snw.mods.transfer.everyone.TransferEveryone;
-import snw.mods.transfer.everyone.abc.ICommandSender;
-import snw.mods.transfer.everyone.abc.IProxiedPlayer;
-import snw.mods.transfer.everyone.abc.IProxyServer;
-import snw.mods.transfer.everyone.abc.IServerInfo;
+import snw.mods.transfer.everyone.abc.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -13,7 +10,9 @@ public class TransferEveryoneCommand {
     public static boolean execute(ICommandSender sender, String destServerName) {
         IProxyServer proxy = TransferEveryone.INSTANCE.getServer();
         IServerInfo serverInfo = proxy.getServerInfo(destServerName);
+        ILogger logger = proxy.getLogger();
         if (serverInfo != null) {
+            logger.info("User " + sender + " begins a everyone-scoped transfer to " + destServerName);
             for (IProxiedPlayer player : proxy.getPlayers()) {
                 String connectedServerName = player.getConnectedServer().getInfo().getName();
                 if (!serverInfo.getName().equals(connectedServerName)) {
@@ -22,6 +21,7 @@ public class TransferEveryoneCommand {
             }
             return true;
         } else {
+            logger.info("User " + sender + " attempted to begin a everyone-scoped transfer to " + destServerName + " but the server does not exist");
             sender.sendLocalizedMessage("command.serverNotFound", destServerName);
             return false;
         }
