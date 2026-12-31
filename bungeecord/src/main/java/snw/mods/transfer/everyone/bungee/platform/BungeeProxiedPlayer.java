@@ -47,4 +47,11 @@ public class BungeeProxiedPlayer extends BungeeCommandSender implements IProxied
     public int hashCode() {
         return Objects.hashCode(handle);
     }
+
+    @Override
+    public String toString() {
+        return "BungeeProxiedPlayer{" +
+                "handle=" + handle +
+                '}';
+    }
 }

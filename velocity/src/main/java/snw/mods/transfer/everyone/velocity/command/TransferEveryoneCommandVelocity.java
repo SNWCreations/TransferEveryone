@@ -19,7 +19,7 @@ public class TransferEveryoneCommandVelocity {
                 .then(
                         requiredArgumentBuilder("target", StringArgumentType.word())
                                 .suggests((ctx, builder) -> {
-                                    VelocityCommandSender src = new VelocityCommandSender(ctx.getSource());
+                                    VelocityCommandSender src = VelocityCommandSender.of(ctx.getSource());
                                     String input = builder.getInput();
                                     List<String> suggestions = TransferEveryoneCommand.tabComplete(src, input);
                                     for (String suggestion : suggestions) {
@@ -28,7 +28,7 @@ public class TransferEveryoneCommandVelocity {
                                     return builder.buildFuture();
                                 })
                                 .executes(ctx -> {
-                                    VelocityCommandSender src = new VelocityCommandSender(ctx.getSource());
+                                    VelocityCommandSender src = VelocityCommandSender.of(ctx.getSource());
                                     String target = ctx.getArgument("target", String.class);
                                     boolean succeed = TransferEveryoneCommand.execute(src, target);
                                     return succeed ? Command.SINGLE_SUCCESS : 0;

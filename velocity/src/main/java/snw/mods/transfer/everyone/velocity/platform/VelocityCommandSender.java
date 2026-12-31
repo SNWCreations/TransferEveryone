@@ -12,8 +12,16 @@ import java.util.Objects;
 public class VelocityCommandSender implements ICommandSender {
     private final CommandSource handle;
 
-    public VelocityCommandSender(CommandSource handle) {
+    protected VelocityCommandSender(CommandSource handle) {
         this.handle = handle;
+    }
+
+    public static VelocityCommandSender of(CommandSource handle) {
+        if (handle instanceof Player player) {
+            return new VelocityProxiedPlayer(player);
+        } else {
+            return new VelocityCommandSender(handle);
+        }
     }
 
     @Override
@@ -32,5 +40,12 @@ public class VelocityCommandSender implements ICommandSender {
     @Override
     public int hashCode() {
         return Objects.hashCode(handle);
+    }
+
+    @Override
+    public String toString() {
+        return "VelocityCommandSender{" +
+                "handle=" + handle +
+                '}';
     }
 }

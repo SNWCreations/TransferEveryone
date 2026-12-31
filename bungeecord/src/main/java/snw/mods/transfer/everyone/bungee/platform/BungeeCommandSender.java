@@ -12,8 +12,17 @@ import java.util.Objects;
 public class BungeeCommandSender implements ICommandSender {
     private final CommandSender handle;
 
-    public BungeeCommandSender(CommandSender handle) {
+    protected BungeeCommandSender(CommandSender handle) {
         this.handle = handle;
+    }
+
+    public static BungeeCommandSender of(CommandSender handle) {
+        if (handle instanceof ProxiedPlayer) {
+            ProxiedPlayer player = (ProxiedPlayer) handle;
+            return new BungeeProxiedPlayer(player);
+        } else {
+            return new BungeeCommandSender(handle);
+        }
     }
 
     @Override
@@ -32,5 +41,12 @@ public class BungeeCommandSender implements ICommandSender {
     @Override
     public int hashCode() {
         return Objects.hashCode(handle);
+    }
+
+    @Override
+    public String toString() {
+        return "BungeeCommandSender{" +
+                "handle=" + handle +
+                '}';
     }
 }

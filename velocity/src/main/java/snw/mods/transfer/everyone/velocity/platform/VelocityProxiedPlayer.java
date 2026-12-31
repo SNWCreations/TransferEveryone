@@ -42,4 +42,11 @@ public class VelocityProxiedPlayer extends VelocityCommandSender implements IPro
     public int hashCode() {
         return Objects.hashCode(handle);
     }
+
+    @Override
+    public String toString() {
+        return "VelocityProxiedPlayer{" +
+                "handle=" + handle +
+                '}';
+    }
 }

@@ -18,11 +18,11 @@ public class TransferEveryoneCommandBungee extends Command implements TabExecuto
             return;
         }
         String serverName = args[0];
-        TransferEveryoneCommand.execute(new BungeeCommandSender(sender), serverName);
+        TransferEveryoneCommand.execute(BungeeCommandSender.of(sender), serverName);
     }
 
     @Override
     public Iterable<String> onTabComplete(CommandSender sender, String[] args) {
-        return TransferEveryoneCommand.tabComplete(new BungeeCommandSender(sender), args.length == 0 ? "" : args[args.length - 1]);
+        return TransferEveryoneCommand.tabComplete(BungeeCommandSender.of(sender), args.length == 0 ? "" : args[args.length - 1]);
     }
 }
