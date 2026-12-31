@@ -18,7 +18,7 @@ import snw.mods.transfer.everyone.velocity.platform.VelocityProxyServer;
     id = "transfereveryone",
     name = "TransferEveryone",
     version = "1.0",
-    description = "One command, move everyone to somewhere else.",
+    description = "One command, move everyone to another downstream server.",
     url = "https://github.com/SNWCreations",
     authors = {"SNWCreations"}
 )
