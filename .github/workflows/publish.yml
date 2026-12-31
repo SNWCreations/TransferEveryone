@@ -1,0 +1,32 @@
+name: Publish to Modrinth
+
+on:
+  push:
+    tags:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Publish both proxy JARs
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          : "${MODRINTH_TOKEN:?Set the MODRINTH_TOKEN repository secret}"
+          : "${MODRINTH_PROJECT_ID:?Set the MODRINTH_PROJECT_ID repository variable}"
+          bash ./gradlew :publish "-PmodrinthProjectId=$MODRINTH_PROJECT_ID"
