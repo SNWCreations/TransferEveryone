@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class TransferEveryoneCommand {
-    public static void execute(ICommandSender sender, String destServerName) {
+    public static boolean execute(ICommandSender sender, String destServerName) {
         IProxyServer proxy = TransferEveryone.INSTANCE.getServer();
         IServerInfo serverInfo = proxy.getServerInfo(destServerName);
         if (serverInfo != null) {
@@ -20,8 +20,10 @@ public class TransferEveryoneCommand {
                     player.connect(serverInfo);
                 }
             }
+            return true;
         } else {
             // todo failure message
+            return false;
         }
     }
 
