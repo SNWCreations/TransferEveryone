@@ -15,6 +15,7 @@ import static com.velocitypowered.api.command.BrigadierCommand.*;
 public class TransferEveryoneCommandVelocity {
     public static BrigadierCommand create() {
         LiteralCommandNode<CommandSource> node = literalArgumentBuilder("transfereveryone")
+                .requires(it -> it.hasPermission("transfereveryone.use"))
                 .then(
                         requiredArgumentBuilder("target", StringArgumentType.word())
                                 .suggests((ctx, builder) -> {

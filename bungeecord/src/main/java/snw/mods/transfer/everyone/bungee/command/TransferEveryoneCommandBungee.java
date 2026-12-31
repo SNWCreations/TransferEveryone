@@ -9,7 +9,7 @@ import snw.mods.transfer.everyone.command.TransferEveryoneCommand;
 public class TransferEveryoneCommandBungee extends Command implements TabExecutor {
 
     public TransferEveryoneCommandBungee() {
-        super("transfereveryone");
+        super("transfereveryone", "transfereveryone.use");
     }
 
     @Override
