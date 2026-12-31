@@ -25,7 +25,7 @@ public enum TransferEveryone {
         if (!running) {
             throw new IllegalStateException("Plugin is not running");
         }
-
+        this.server = null;
         this.running = false;
     }
 }
